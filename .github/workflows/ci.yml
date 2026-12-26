@@ -45,8 +45,18 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      # The tracked files as they would ship. gitleaks above scans history; this scans what is in
+      # the tree and publishes, with the project's own unambiguous patterns — no allow-list.
+      - name: Leak scan (tracked files)
+        run: pnpm leakscan
+
       - name: Build
         run: pnpm build
+
+      # Every bare specifier a shipped file imports must be a declared dependency. Reads built lib, so
+      # it runs after the build.
+      - name: Declared dependencies
+        run: pnpm declared-deps
 
       - name: Typecheck (src and tests)
         run: pnpm typecheck
@@ -59,6 +69,11 @@ jobs:
       # tsx and vitest both mask resolution and interop failures this catches.
       - name: Built-artifact composition smoke
         run: pnpm test:built
+
+      # Every diagnosis branch of the protocol canary against a local fake wire — no key, no credit.
+      # Without this the canary's own reporting can regress silently, which it has done once.
+      - name: Canary diagnosis harness
+        run: pnpm canary-fuzz
 
       - name: Dependency audit
         run: pnpm audit --audit-level high

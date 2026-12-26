@@ -45,7 +45,7 @@ describe('Config', () => {
     expect(resolved).toMatchObject({
       baseURL: 'wss://api.openai.com/v1/live/sessions',
       provider: 'openai-live',
-      model: 'gpt-live-1',
+      model: 'gpt-live-1.1',
       voice: 'marin',
       appendAckTimeoutMs: 10_000,
       establishTimeoutMs: 20_000,
@@ -54,7 +54,7 @@ describe('Config', () => {
 
   it('resolves without a credential, so a keyless profile still composes', () => {
     // The failure belongs at the session request as a coded error, not at boot as an opaque one.
-    expect(plugin.Config({})).toMatchObject({ model: 'gpt-live-1' })
+    expect(plugin.Config({})).toMatchObject({ model: 'gpt-live-1.1' })
   })
 
   it('honours a supplied override', () => {

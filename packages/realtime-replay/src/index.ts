@@ -54,7 +54,7 @@ export const Config = Schema.object({
   fixture: Schema.string().description('Path to a recorded session: JSONL of {t, event} rows'),
   baseURL: Schema.string().default('wss://replay.invalid/v1/live/sessions')
     .description('Endpoint recorded but never dialled; the default cannot resolve'),
-  model: Schema.string().default('gpt-live-1').description('Model id reported in the session facts'),
+  model: Schema.string().default('gpt-live-1.1').description('Model id reported in the session facts'),
   voice: Schema.string().default('marin').description('Output voice reported in the session facts'),
   appendAckTimeoutMs: Schema.number().default(5000).description('Bound on waiting for an append acknowledgement'),
   establishTimeoutMs: Schema.number().default(5000).description('Bound on waiting for session.started'),

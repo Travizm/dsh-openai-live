@@ -145,7 +145,7 @@ export const inject = ['realtime', 'tools', 'skills']
  */
 export const Config = Schema.object({
   provider: Schema.string().default('openai-live').description('Registered realtime route to open a session on'),
-  model: Schema.string().default('gpt-live-1').description('Voice model to request'),
+  model: Schema.string().default('gpt-live-1.1').description('Voice model to request'),
   voice: Schema.string().required(false).description('Output voice; omitted leaves the provider default'),
   instructions: Schema.string().required(false).description('Opening instructions for the live session'),
   autoStart: Schema.boolean().default(false).description('Open a session as soon as the plugin mounts'),

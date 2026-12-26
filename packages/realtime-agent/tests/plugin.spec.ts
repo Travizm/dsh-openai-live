@@ -408,7 +408,7 @@ describe('plugin shape', () => {
     const resolved = Config({}) as RealtimeAgentConfig
     expect(resolved.autoStart).toBe(false)
     expect(resolved.provider).toBe('openai-live')
-    expect(resolved.model).toBe('gpt-live-1')
+    expect(resolved.model).toBe('gpt-live-1.1')
     expect(resolved.voice).toBeUndefined()
     expect(resolved.instructions).toBeUndefined()
     expect(resolved.delegationTimeoutMs).toBe(10_000)
@@ -1195,11 +1195,12 @@ describe('answering a session request with its outcome', () => {
     // is how one start path serves both callers.
     await expect(context.serial('realtime-agent/start')).resolves.toEqual({
       ok: true,
+      // the FakeAdapter reports a fixed model on open; the state below it reports the resolved default
       voice: { open: true, provider: 'fake', model: 'gpt-live-1', sessionId: 'sess-1' },
     })
     await expect(context.serial('realtime-agent/stop')).resolves.toEqual({
       ok: true,
-      voice: { open: false, provider: 'fake', model: 'gpt-live-1' },
+      voice: { open: false, provider: 'fake', model: 'gpt-live-1.1' },
     })
   })
 
@@ -1213,7 +1214,7 @@ describe('answering a session request with its outcome', () => {
     await expect(context.serial('realtime-agent/status')).resolves.toEqual({
       open: false,
       provider: 'fake',
-      model: 'gpt-live-1',
+      model: 'gpt-live-1.1',
       voice: 'marin',
     })
   })
@@ -1236,7 +1237,7 @@ describe('answering a session request with its outcome', () => {
     const outcome = await context.serial('realtime-agent/start')
     expect(outcome).toMatchObject({
       ok: false,
-      voice: { open: false, provider: 'coded', model: 'gpt-live-1' },
+      voice: { open: false, provider: 'coded', model: 'gpt-live-1.1' },
       refusal: { code: 'NOT_CONFIGURED', remedy: 'Set the apiKey setting for this route, then try again.' },
     })
     // The message names no value, but it is still dropped: the class and the code are what a caller

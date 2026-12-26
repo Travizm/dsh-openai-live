@@ -43,7 +43,7 @@ describe('Config', () => {
     expect(resolved).toMatchObject({
       provider: 'replay',
       baseURL: 'wss://replay.invalid/v1/live/sessions',
-      model: 'gpt-live-1',
+      model: 'gpt-live-1.1',
       voice: 'marin',
       appendAckTimeoutMs: 5000,
       establishTimeoutMs: 5000,

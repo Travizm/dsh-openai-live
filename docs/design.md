@@ -12,9 +12,9 @@ live protocol contradicted it (see [decisions.md](decisions.md) ADR-001).
 
 ## Purpose
 
-Give DeepSeek Harness a full-duplex voice capability it does not have, on `gpt-live-1` — the only
-**live** (non-sunsetting) full-duplex voice model — with the delegation envelope treated as the
-plugin's core domain rather than an add-on.
+Give DeepSeek Harness a full-duplex voice capability it does not have, on `gpt-live-1.1` — the
+current full-duplex voice model (`gpt-live-1` is deprecated, shutdown 1 June 2027) — with the
+delegation envelope treated as the plugin's core domain rather than an add-on.
 
 ## Scope
 
@@ -26,7 +26,7 @@ also do), hosted Responses delegation as a *shipped* feature, and any hosted ser
 the plugin is installable from the npm artifact alone.
 
 **Depends on:** a DSH install (`@deepseek-ai/dsh`, node `^22.19.0 || >=24`) and an OpenAI key with
-`gpt-live-1`. No other runtime services.
+`gpt-live-1.1`. No other runtime services.
 
 ## Architecture — two rows on one seam
 

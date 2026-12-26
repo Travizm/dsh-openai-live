@@ -2,13 +2,13 @@
 
 **为 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 提供 GPT-Live-1 全双工语音能力。**
 
-> **状态：预发布。** 所有结论均对**线上 API 实测**得出，而非依据文档。168 个测试；**逐文件 100%**
-> 覆盖率门槛（强制执行，而非仅作报告）；另有一项以纯 `node` 运行**已构建产物**的冒烟测试。尚未发布至 npm。
+> **状态：已在 npm 发布（0.6.11）。** 所有结论均对**线上 API 实测**得出，而非依据文档。1080 个测试；**逐文件 100%**
+> 覆盖率门槛（强制执行，而非仅作报告）；另有一项以纯 `node` 运行**已构建产物**的冒烟测试。
 
 ## 为什么需要它
 
-DeepSeek Harness 本身没有全双工语音子系统，生态中也没有任何插件实现 `gpt-live-1` —— 这是唯一的
-**在售且未公布停用日期**的全双工语音模型。最接近的插件面向的是即将退役的 `gpt-realtime` 系列，
+DeepSeek Harness 本身没有全双工语音子系统，生态中也没有任何插件实现 `gpt-live-1.1` —— 当前在售的
+全双工语音模型（前代 `gpt-live-1` 已弃用，将于 2027 年 6 月 1 日停用）。最接近的插件面向的是即将退役的 `gpt-realtime` 系列，
 端点不同、事件词表也不同。本项目填补的正是这一空缺。
 
 真正有意思的不是音频，而是模型可以**委派（delegation）**：对话中途抛出任务交由宿主 agent 处理，
@@ -31,7 +31,7 @@ DeepSeek Harness 本身没有全双工语音子系统，生态中也没有任何
 ## 安装
 
 ```bash
-dsh plugin --profile <name> add dsh-openai-live      # 发布后
+dsh plugin --profile <name> add dsh-openai-live
 dsh --profile <name> --dump-config                   # 配置能否组装成功？
 dsh --profile <name> web
 ```
@@ -77,8 +77,9 @@ export OPENAI_LIVE_API_KEY=…
 
 ```bash
 pnpm install
-pnpm gate      # 构建 → 类型检查（含 src 与 tests）→ 覆盖率门槛 → 已构建产物冒烟测试
-pnpm canary    # 线上漂移检查；无 OPENAI_LIVE_API_KEY 时自动跳过
+pnpm gate         # 泄露扫描 → 构建 → 依赖声明检查 → 类型检查 → 覆盖率 → 产物冒烟 → canary 测试套件
+pnpm canary-fuzz  # canary 的诊断分支：15 个场景，本地假 wire
+pnpm canary       # 线上漂移检查；无 OPENAI_LIVE_API_KEY 时自动跳过
 ```
 
 门槛要求 **逐文件 100%** 的语句、分支、函数与行覆盖率，通过 `perFile: true` **强制执行**，

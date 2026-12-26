@@ -2,9 +2,9 @@
 
 **GPT-Live-1 full-duplex voice for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).**
 
-> **Status: pre-release.** Verified against the live API, not against documentation. 168 tests, a
+> **Status: 0.6.11 on npm.** Verified against the live API, not against documentation. 1080 tests, a
 > per-file 100% coverage gate that is enforced rather than reported, and a built-artifact smoke that
-> runs the published output under plain `node`. Not yet published to npm.
+> runs the published output under plain `node`.
 
 ## Why this exists
 
@@ -34,7 +34,7 @@ A fourth package, **`dsh-openai-live`** (this repo's root), is a bundle: it carr
 ## Install
 
 ```bash
-dsh plugin --profile <name> add dsh-openai-live      # once published
+dsh plugin --profile <name> add dsh-openai-live
 dsh --profile <name> --dump-config                   # composes?
 dsh --profile <name> web
 ```
@@ -86,8 +86,9 @@ run:
 
 ```bash
 pnpm install
-pnpm gate      # build → typecheck (src AND tests) → coverage gate → built-artifact smoke
-pnpm canary    # live drift check; self-skips without OPENAI_LIVE_API_KEY
+pnpm gate         # leak scan → build → declared deps → typecheck → coverage → built smoke → canary harness
+pnpm canary-fuzz  # the canary's diagnosis branches: 15 scenarios against a local fake wire
+pnpm canary       # live drift check; self-skips without OPENAI_LIVE_API_KEY
 ```
 
 The gate enforces **per-file 100% statements, branches, functions and lines**. That is enforced with

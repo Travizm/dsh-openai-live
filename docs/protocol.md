@@ -15,7 +15,7 @@ Anything unverified is marked ❓ and must not be relied on.
 ```jsonc
 { "type": "session.start",
   "session": {
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.1",
     "instructions": "…",
     "audio": { "output": { "voice": "marin" } },
     "delegation": { "type": "client" }
@@ -149,7 +149,7 @@ paraphrased by the model. **Claimed as a P1 follow-up probe, not as a capability
 
 ## Entitlement and billing (gotcha with a free check)
 
-`GET /v1/models` lists `gpt-live-1` when the org has it, and **costs nothing**. Do that before
+`GET /v1/models` lists `gpt-live-1.1` when the org has it, and **costs nothing**. Do that before
 spending a session. A zero balance returns `credit_balance_exhausted` — a **billing** error, not an
 entitlement one: by then authentication has already succeeded. Entitlement failure looks like
 `400 model_not_found`. OpenAI moved API orgs to prepaid credits on 2026-07-24, so an org that never
@@ -164,8 +164,8 @@ report.
 It is cheap because the endpoint hands the check over: rejecting an unknown **client** event returns an
 error that **enumerates the supported client events**. So one handshake — no audio, no conversation —
 verifies that all eight events this project sends are still supported, and that
-`session.input_audio.commit` still is not. Live: **11 client events reported, every one of ours among
-them.**
+`session.input_audio.commit` still is not. Live: **16 client events reported, every one of ours among
+them** (26 Dec 2026, model `gpt-live-1.1`, run `51909037198`).
 
 Two limits, both found by running it rather than by reasoning about it:
 
@@ -179,4 +179,9 @@ Two limits, both found by running it rather than by reasoning about it:
 
 The canary keeps its event list as a literal. A canary that read its expectations out of `wire.ts`
 could only ever agree with `wire.ts`.
+
+`scripts/canary-fuzz.mjs` (`pnpm canary-fuzz`) drives the canary against a local fake wire — a local
+HTTP `/models` and a `ws` server — with one scenario per diagnosis branch: 15 in all, the pass paths,
+each drift it names, and the hard-error paths. It needs no key and spends nothing, and it runs in
+`pnpm gate` and in CI, so the canary's own reporting cannot quietly regress.
 

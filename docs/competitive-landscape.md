@@ -32,11 +32,11 @@ route id is `openai/gpt-realtime`.
 | Declared target | DSH **0.1.1-rc.2** | current — composes under the installed toolchain |
 | Runtime edges | peer `dsh-multi-model-provider` + `@deepseek-ai/dsh-host-webserver` | **our own packages + `@deepseek-ai/*` peers only** |
 | Tests | 8 files, incl. a live e2e | 25 files · 357 tests |
-| **CI** | **none** (`.github/workflows` → 404) | full gate: leak scan · build · typecheck · **100 % per-file** · built-artefact smoke |
+| **CI** | **none** (`.github/workflows` → 404) | full gate: leak scan · build · declared deps · typecheck · **100 % per-file** · built-artefact smoke · dependency audit · canary harness (15 scenarios) |
 | Transport | **WebRTC** (OpenAI) + WebSocket (Doubao) | WebSocket only (WebRTC scoped out by design) |
 | Browser capture | **AudioWorklet** | `ScriptProcessorNode` — a *documented, deferred* trade |
 | Registers model-visible tools | declares `registersTools: false` | **yes** — `voice_start`, `voice_stop` |
-| Model route | `openai/gpt-realtime` | `gpt-live-1`, **client delegation** |
+| Model route | `openai/gpt-realtime` | `gpt-live-1.1`, **client delegation** |
 | Contract metadata | `plugin-spec.json` + `spec/runtime-contract.json` | neither — **and it should stay that way, see §4** |
 
 ### The structural finding

@@ -43,7 +43,8 @@
     "url": "https://github.com/Travizm/dsh-openai-live/issues"
   },
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.3.0-rc.5"
   },
   "publishConfig": {
     "access": "public",
@@ -69,6 +70,7 @@
     "declared-deps": "node scripts/declared-dependencies.mjs",
     "canary": "node scripts/protocol-canary.mjs",
     "canary-fuzz": "node scripts/canary-fuzz.mjs",
+    "host-compat": "node scripts/host-compat.mjs",
     "gate": "pnpm leakscan && pnpm build && pnpm declared-deps && pnpm typecheck && pnpm test:coverage && pnpm test:built && pnpm canary-fuzz",
     "probe:deepgram": "node scripts/deepgram-probe.mjs"
   },
@@ -81,12 +83,14 @@
     "dsh-realtime-audio-ws": "workspace:^"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.0.4",
-    "@deepseek-ai/cordis-plugin-include": "^1.0.9",
-    "@deepseek-ai/cordis-plugin-loader": "^1.0.5",
+    "@deepseek-ai/cordis": "^4.2.1",
+    "@deepseek-ai/cordis-plugin-include": "^1.2.1",
+    "@deepseek-ai/cordis-plugin-loader": "^1.2.1",
     "@types/node": "^26.6.4",
+    "@types/semver": "^7.7.1",
     "@types/ws": "^8.18.2",
     "@vitest/coverage-v8": "^5.0.3",
+    "semver": "^7.8.6",
     "typescript": "^7.0.2",
     "vite": "^8.4.6",
     "vitest": "^5.0.3",

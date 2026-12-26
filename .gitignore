@@ -46,3 +46,6 @@ package-lock.json
 
 # The faceplate preview's pages: rendered on demand from the built artefacts, never committed.
 .faceplate-preview/
+
+# Scratch of scripts/host-compat.mjs and the built-composition smoke (both cleaned up on success)
+.built-composition-tmp/

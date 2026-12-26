@@ -26,5 +26,8 @@
   "devDependencies": {
     "dsh-realtime-deepgram": "workspace:^",
     "dsh-realtime-openai": "workspace:^"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
   }
 }

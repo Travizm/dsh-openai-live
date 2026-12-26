@@ -135,6 +135,12 @@ const session = await new Promise((resolve, reject) => {
 
     if (event.type === 'error') {
       const message = String(event.error?.message ?? '')
+      // An error before session.started is a refusal, not a vocabulary listing: quote the provider's
+      // own words, or the run reports "events observed: error" and nothing a reader can act on.
+      if (!events.includes('session.started')) {
+        const code = event.error?.code === undefined ? '' : ` (code ${String(event.error.code)})`
+        note(`the provider refused the session before session.started: ${message || '(no message)'}${code}`)
+      }
       for (const token of message.matchAll(/'([^']+)'/g)) {
         const candidate = token[1]
         if (candidate !== undefined && /^[a-z_]+(\.[a-z_]+)+$/.test(candidate)) vocabulary.add(candidate)

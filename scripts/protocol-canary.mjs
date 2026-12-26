@@ -23,7 +23,10 @@
 import WebSocket from 'ws'
 
 const KEY = process.env.OPENAI_LIVE_API_KEY
-const MODEL = process.env.OPENAI_LIVE_MODEL ?? 'gpt-live-1'
+// gpt-live-1 is deprecated: notice 1 Dec 2026, shutdown 1 Jun 2027, replacement gpt-live-1.1
+// (developers.openai.com/api/docs/deprecations). The live run of 26 Dec caught it through the
+// model list's shutdown_date — the canary now watches the model the provider still lists.
+const MODEL = process.env.OPENAI_LIVE_MODEL ?? 'gpt-live-1.1'
 const ENDPOINT = process.env.OPENAI_LIVE_ENDPOINT ?? 'wss://api.openai.com/v1/live/sessions'
 const MODELS_URL = process.env.OPENAI_LIVE_MODELS_URL ?? 'https://api.openai.com/v1/models'
 const TIMEOUT_MS = Number(process.env.CANARY_TIMEOUT_MS ?? 20_000)
@@ -135,11 +138,12 @@ const session = await new Promise((resolve, reject) => {
 
     if (event.type === 'error') {
       const message = String(event.error?.message ?? '')
-      // An error before session.started is a refusal, not a vocabulary listing: quote the provider's
-      // own words, or the run reports "events observed: error" and nothing a reader can act on.
+      // An error before session.started arrives with no vocabulary in it: quote the provider's own
+      // words, or the run reports "events observed: error" and nothing a reader can act on. "returned
+      // an error", not "refused" — the provider said "the session will continue" while sending one.
       if (!events.includes('session.started')) {
         const code = event.error?.code === undefined ? '' : ` (code ${String(event.error.code)})`
-        note(`the provider refused the session before session.started: ${message || '(no message)'}${code}`)
+        note(`the provider returned an error before session.started: ${message || '(no message)'}${code}`)
       }
       for (const token of message.matchAll(/'([^']+)'/g)) {
         const candidate = token[1]

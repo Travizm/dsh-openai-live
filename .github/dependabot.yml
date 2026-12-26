@@ -1,0 +1,15 @@
+version: 2
+
+updates:
+  # The workflows pin every action to a full commit SHA. Dependabot is the thing that moves those
+  # pins: each bump rewrites the SHA and the version comment beside it, so a pin never ages silently.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns:
+          - "*"

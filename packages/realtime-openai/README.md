@@ -22,7 +22,7 @@ and drives it over the OpenAI Live WebSocket API.
 | `apiKey` | *none* | Absent is legal: the profile still composes, and a session request fails with a coded error naming the **setting**, never the value. |
 | `baseURL` | `wss://api.openai.com/v1/live/sessions` | Overridable for a proxy or a replay server. |
 | `provider` | `openai-live` | The route registered on the seam. |
-| `model` | `gpt-live-1` | |
+| `model` | `gpt-live-1.1` | |
 | `voice` | `marin` | |
 | `appendAckTimeoutMs` | `10000` | Bound on waiting for a context-append acknowledgement. |
 | `establishTimeoutMs` | `20000` | Bound on waiting for `session.started`. |

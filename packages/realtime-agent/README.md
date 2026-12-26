@@ -63,7 +63,7 @@ on the other end reads as comprehension.
 - name: dsh-realtime-agent
   config:
     provider: openai-live     # the registered realtime route
-    model: gpt-live-1
+    model: gpt-live-1.1
     voice: marin              # optional; omitted keeps the provider default
     instructions: '…'         # optional; opening instructions for the session
     autoStart: false          # mounting must not, by itself, open a socket or spend credit

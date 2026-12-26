@@ -45,7 +45,7 @@ the bytes.
 | `fixture` | *required* | A recording; read at compose time so a missing or malformed one fails **at boot**, naming the file and line. |
 | `provider` | `replay` | The route registered on the seam. |
 | `baseURL` | `wss://replay.invalid/…` | Recorded but never dialled. The `.invalid` TLD cannot resolve, so replay can never be mistaken for a live profile. |
-| `model` / `voice` | `gpt-live-1` / `marin` | Reported in the session facts. |
+| `model` / `voice` | `gpt-live-1.1` / `marin` | Reported in the session facts. |
 | `appendAckTimeoutMs` / `establishTimeoutMs` | `5000` | Bounds; tighter than a live profile because nothing here waits on a network. |
 
 **No credential is accepted.** The transport never transmits, so a real key in a replay profile would

@@ -3,6 +3,25 @@
 The publish is the irreversible step, so this is the order it runs in and the two ways it has gone
 wrong. Everything here has been paid for once.
 
+## 0. One-time per package name: the trusted publisher
+
+`publish.yml` authenticates with OIDC and holds no npm token, so each package name needs a **trusted
+publisher** record on npmjs.com naming this repository and `publish.yml`. That is the one step a person
+has to do once per new package name, and npm ≥ 11.15 (`npm trust`) makes it a command instead of a web
+form — the CLI equivalent of package → Settings → Trusted publisher → GitHub Actions:
+
+```bash
+bash scripts/npm-trust-setup.sh --dry-run    # prints the seven commands, sends nothing
+npx -y npm@11.21.3 login                     # browser sign-in, once
+bash scripts/npm-trust-setup.sh              # grant on each publishable package, then read back
+```
+
+The first grant opens a 2FA approval in the browser; tick **"skip 2FA for the next 5 minutes"** there so
+the rest of the loop finishes without prompts. Requirements: account-level 2FA on, a session from
+`npm login` (a 2FA-bypass granular token is refused by `npm trust`), and a package that already exists
+on the registry. The script is idempotent — an existing record is reported and left alone — and it
+derives the package list from the tree, so a new package name is picked up without editing it.
+
 ## 1. Pre-publish gates
 
 ```bash

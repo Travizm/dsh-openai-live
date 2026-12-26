@@ -49,7 +49,7 @@ export const Config = Schema.object({
   apiKey: Schema.string().required(false).description('OpenAI API key; supply it from the environment'),
   baseURL: Schema.string().default('wss://api.openai.com/v1/live/sessions').description('Live session endpoint'),
   provider: Schema.string().default('openai-live').description('Provider route to register on the seam'),
-  model: Schema.string().default('gpt-live-1').description('Default voice model'),
+  model: Schema.string().default('gpt-live-1.1').description('Default voice model'),
   voice: Schema.string().default('marin').description('Default output voice'),
   appendAckTimeoutMs: Schema.number().default(10_000).description('Bound on waiting for an append acknowledgement'),
   establishTimeoutMs: Schema.number().default(20_000).description('Bound on waiting for session.started'),

@@ -9,7 +9,8 @@
 ## Why this exists
 
 DeepSeek Harness ships no full-duplex speech subsystem at all, and no plugin in the ecosystem
-implements `gpt-live-1` — the only live, non-sunsetting full-duplex voice model. The nearest existing
+implements `gpt-live-1.1` — the current full-duplex voice model (`gpt-live-1`, its predecessor, is
+deprecated and shuts down 1 June 2027). The nearest existing
 plugin targets the retiring `gpt-realtime` family at a different endpoint with a different event
 vocabulary. This is that port.
 

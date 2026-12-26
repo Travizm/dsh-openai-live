@@ -38,7 +38,10 @@
       name: 'dsh-realtime-openai'
       config:
         provider: openai-live
-        model: gpt-live-1
+        # gpt-live-1 is deprecated (shutdown 1 Jun 2027); gpt-live-1.1 is the replacement, and it
+        # matches the schema default. The bundle is what an installed profile actually runs, so a
+        # stale value here overrides the default silently.
+        model: gpt-live-1.1
         voice: marin
         apiKey: !!js process.env.OPENAI_LIVE_API_KEY
 

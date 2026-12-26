@@ -13,3 +13,10 @@ updates:
       actions:
         patterns:
           - "*"
+    # Minor and patch only. The first Dependabot run proposed four major jumps at once
+    # (checkout 4→7, action-setup 4→6, setup-node 4→7, gitleaks-action 2→3) — a major bump
+    # changes the action's runtime contract and is a decision, not a merge.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

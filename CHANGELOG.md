@@ -4,6 +4,34 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.12] — 2026-12-26
+
+### Changed
+
+- **DeepSeek Harness 0.3.0-rc.5 is the declared host.** `engines.dsh: ^0.3.0-rc.5` on the bundle and every
+  package, `@deepseek-ai/dsh-*` peers at `^0.3.0-rc.5`, and one copy of each host library in the tree
+  (`@deepseek-ai/cordis` `^4.2.1`, `@deepseek-ai/schemastery` `^3.20.1`). Until this release the bundle
+  declared no host requirement, so the 0.3 runtime's compatibility gate passed it by omission.
+  `tests/host-contract.spec.ts` holds the declaration to the runtime the suite compiles against, with the
+  same `semver.satisfies(..., { includePrerelease: true })` check the host uses, and to not admitting 0.4.
+  `scripts/host-compat.mjs` runs the whole gate against any `@deepseek-ai/dsh*` version;
+  `.github/workflows/host-compat.yml` runs it on pull requests and daily against the `next` dist-tag.
+- **The built-artifact smoke writes its composition inside the package workspace.** Loader ≥ 1.2 resolves a
+  bare specifier from the package scope of the config file that names it; a config written to a
+  `mkdtemp` directory sits in no scope, so every row failed with `Cannot find package 'dsh-realtime'` — a
+  message the loader wrote only to its logger, which the smoke reported as "entries did not mount". The
+  loader's text is now part of the failure message.
+- **The default model is `gpt-live-1.1`** in `dsh-realtime-openai` and `dsh-realtime-replay`, and in the
+  bundle patch `cordis.patch.yml` — the patch overrides the schema default and still set `gpt-live-1`.
+- **`dsh-realtime-audio-ws` 0.2.12 — 0.2.11 is not installable.** The 0.2.11 manifest shipped
+  `"dsh-realtime": "workspace:^"` and `"dsh-realtime-agent": "workspace:^"` in `dependencies`: `npm
+  publish` does not rewrite the workspace protocol and npm answers `EUNSUPPORTEDPROTOCOL`. The bundle's
+  range `^0.2.8` admits 0.2.11, so `dsh-openai-live@0.6.11` fails to install for the same reason. Publish
+  through `pnpm pack`/`pnpm publish` (as the publish workflow does), which rewrites it.
+- **The seam says who authors speech.** `appAuthoredSpeech` is split from the audio-transport capability,
+  `appendCommentary` is refused, and `injectLine` added; the adapters declare their capabilities, and a
+  conformance suite runs over every adapter.
+
 ## [0.2.9] — 2026-10-16
 
 ### Changed

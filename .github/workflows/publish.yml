@@ -131,11 +131,13 @@ jobs:
         run: |
           # `--provenance` attaches a signed statement of what built this tarball, from this commit, in this
           # workflow — which is the whole point of paying for OIDC instead of a token.
+          # `./` matters: npm reads a bare relative path as a GitHub `owner/repo` shorthand and tried
+          # `git ls-remote ssh://git@github.com/dist/<tarball>.git` (exit 128, run 51921301714).
           if [ "$DRY_RUN" = "true" ]; then
             echo "dry run — would publish $TARBALL"
-            npm publish "$TARBALL" --provenance --access public --dry-run
+            npm publish "./$TARBALL" --provenance --access public --dry-run
           else
-            npm publish "$TARBALL" --provenance --access public
+            npm publish "./$TARBALL" --provenance --access public
           fi
 
       - name: Report what landed

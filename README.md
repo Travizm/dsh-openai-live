@@ -2,7 +2,7 @@
 
 **GPT-Live-1 full-duplex voice for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).**
 
-> **Status: 0.6.11 on npm.** Verified against the live API, not against documentation. 1084 tests, a
+> **Status: 0.6.12 on npm.** Verified against the live API, not against documentation. 1084 tests, a
 > per-file 100% coverage gate that is enforced rather than reported, and a built-artifact smoke that
 > runs the published output under plain `node`.
 

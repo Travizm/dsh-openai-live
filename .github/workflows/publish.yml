@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       package:
-        description: 'Workspace directory name, e.g. realtime-audio-ws'
+        description: 'Workspace directory name, e.g. realtime-audio-ws — or dsh-openai-live for the root bundle'
         required: true
         type: string
       dry_run:
@@ -70,15 +70,17 @@ jobs:
       - name: Resolve the package and refuse the ones that must not be published
         id: pkg
         env:
-          PKG_DIR: packages/${{ inputs.package }}
+          PACKAGE: ${{ inputs.package }}
         run: |
+          # The bundle lives at the repository root; every other publishable package is under packages/.
+          if [ "$PACKAGE" = "dsh-openai-live" ] || [ "$PACKAGE" = "." ]; then PKG_DIR="."; else PKG_DIR="packages/$PACKAGE"; fi
+          echo "dir=$PKG_DIR" >> "$GITHUB_OUTPUT"
           test -f "$PKG_DIR/package.json" || { echo "::error::no package at $PKG_DIR"; exit 1; }
           NAME=$(node -p "require('./$PKG_DIR/package.json').name")
           VERSION=$(node -p "require('./$PKG_DIR/package.json').version")
           PRIVATE=$(node -p "String(require('./$PKG_DIR/package.json').private === true)")
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "dir=$PKG_DIR" >> "$GITHUB_OUTPUT"
           if [ "$PRIVATE" = "true" ]; then
             # dsh-delegate, realtime-deepgram and realtime-panel are private for reasons recorded in their docs:
             # an unpublished shim is a decision, and publishing it by accident would be a decision nobody made.

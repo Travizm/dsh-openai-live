@@ -17,6 +17,12 @@ permissions:
 jobs:
   canary:
     runs-on: ubuntu-latest
+    # The provider key lives in the `protocol-canary` GitHub environment, not at repository level, and
+    # that environment's deployment branch policy admits `main` only. A job that does not declare this
+    # environment cannot read the secret, and a run from any other branch cannot either. Nothing in
+    # this workflow prints it: the only step that receives it is the canary itself, and GitHub masks a
+    # secret in log output.
+    environment: protocol-canary
     steps:
       - uses: actions/checkout@v4
 

@@ -13,8 +13,7 @@
  *
  * Exits non-zero on any mismatch, so CI can gate on it.
  */
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { Context, Service } from '@deepseek-ai/cordis'
@@ -149,7 +148,14 @@ class Sessions extends Service {
   controller
 }
 
-const scratch = await mkdtemp(join(tmpdir(), 'dsh-realtime-built-'))
+// Loader >= 1.2 resolves a bare module specifier from the package scope of the config file that names
+// it (`createResolve(ctx.baseUrl)`, and the include plugin points ctx.baseUrl at the included file).
+// A mkdtemp directory is inside no package scope, so every bare row fails with `Cannot find package
+// 'dsh-realtime'` — which the loader reports only to a logger and this script reported as the far more
+// confusing "entries did not mount". The config therefore sits inside the workspace, where
+// node_modules is an ancestor of it.
+const scratch = join(workspace, '.built-composition-tmp')
+await mkdir(scratch, { recursive: true })
 const configPath = join(scratch, 'cordis.yml')
 await writeFile(configPath, [
   "- name: 'dsh-realtime'",
@@ -174,6 +180,13 @@ await writeFile(configPath, [
 ].join('\n'))
 
 const context = new Context()
+// The loader reports an import failure only to a logger (`Entry._reportImport` → `ctx.logger.error`) and
+// leaves the entry's `fiber` undefined. Keep what it said so the failure below can name the reason
+// instead of only the symptom.
+const loaderErrors = []
+context.logger.error = (...args) => {
+  loaderErrors.push(args.map(arg => (arg instanceof Error ? `${arg.name}: ${arg.message}` : String(arg))).join(' '))
+}
 // Before the Loader runs, so the service the agent injects is there when its row is applied.
 const tools = new Tools(context)
 const skills = new Skills(context)
@@ -193,7 +206,8 @@ await context.loader.await()
 const unloaded = [...context.loader.entries()]
   .filter(entry => entry.fiber === undefined && !entry.disabled)
   .map(entry => entry.options.name)
-check(unloaded.length === 0, `entries did not mount: ${unloaded.join(', ')}`)
+check(unloaded.length === 0, `entries did not mount: ${unloaded.join(', ')}`
+  + (loaderErrors.length > 0 ? ` — loader said: ${loaderErrors.join(' | ')}` : ''))
 
 check(context.realtime !== undefined, 'the realtime service is not on the context')
 const providers = context.realtime === undefined

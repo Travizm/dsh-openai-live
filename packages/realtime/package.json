@@ -51,7 +51,8 @@
     "directory": "packages/realtime"
   },
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.3.0-rc.5"
   },
   "publishConfig": {
     "access": "public",
@@ -62,9 +63,9 @@
     "typecheck": "tsc -b --dry"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.3"
+    "@deepseek-ai/cordis": "^4.2.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.0.4"
+    "@deepseek-ai/cordis": "^4.2.1"
   }
 }

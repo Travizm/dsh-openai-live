@@ -1,6 +1,6 @@
 {
   "name": "dsh-realtime",
-  "version": "0.2.10",
+  "version": "0.3.0",
   "description": "Realtime voice capability seam for DeepSeek Harness: a provider registry plus the session adapter base.",
   "type": "module",
   "main": "lib/index.js",
@@ -52,7 +52,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.1"
   },
   "publishConfig": {
     "access": "public",
@@ -63,9 +63,9 @@
     "typecheck": "tsc -b --dry"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.2.1"
+    "@deepseek-ai/cordis": "^4.3.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.2.1"
+    "@deepseek-ai/cordis": "^4.3.0"
   }
 }

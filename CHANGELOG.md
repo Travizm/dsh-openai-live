@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] — 2026-12-28
+
+### Changed
+
+- **DeepSeek Harness 0.4.0-rc.1 is the declared host, and the only one.** `engines.dsh: ^0.4.0-rc.1` on the
+  bundle and every package, `@deepseek-ai/dsh-*` peers at `^0.4.0-rc.1`, and the host libraries that release
+  ships: `@deepseek-ai/cordis` `^4.3.0`, `@deepseek-ai/schemastery` `^3.21.0`, `cordis-plugin-loader` and
+  `cordis-plugin-include` `^1.3.0`. `@deepseek-ai/dsh` publishes 0.4.0-rc.1 under both `latest` and `next`,
+  and the 0.3 range did not admit it — the harness's `engines.dsh` check refuses a plugin whose range the
+  running host is outside. `tests/host-contract.spec.ts` holds the range to admitting the tested runtime and
+  neither 0.5 nor the 0.3 line left behind. 0.3 host users stay on 0.6.12: the six published packages move a
+  minor line, because a 0.x caret minor-locks and a patch bump would have put a 0.4-only build inside
+  0.6.12's `^0.2.x` ranges.
+- **The host-compatibility matrix tests the libraries the host ships, not the workspace's pins.**
+  `scripts/host-compat.mjs` moved only the `@deepseek-ai/dsh*` packages, so 0.4.0-rc.1 resolved two copies
+  of each host library — the workspace's devDependency pin beside the host's. The first failure was TS2883
+  on the inferred type of a `Config` in `packages/realtime-agent`, pointing at a library the workspace never
+  chose; behind it the split `Context`/`Events` augmentation. The copy now takes each host library's range
+  from `@deepseek-ai/dsh@<version>` — the aggregate the app installs — holds it across the tree, and fails
+  before the gate runs when a declared peer range does not admit the version the host ships.
+
 ## [0.6.12] — 2026-12-26
 
 ### Changed

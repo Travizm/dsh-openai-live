@@ -1,6 +1,6 @@
 {
   "name": "dsh-realtime-agent",
-  "version": "0.2.15",
+  "version": "0.3.0",
   "description": "Delegation bridge for the dsh-realtime seam: answers what the voice model delegates, or says plainly that it cannot.",
   "type": "module",
   "main": "lib/index.js",
@@ -36,7 +36,7 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.1"
   },
   "publishConfig": {
     "access": "public",
@@ -50,17 +50,17 @@
     "dsh-realtime": "workspace:^"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.2.1",
-    "@deepseek-ai/schemastery": "^3.20.1",
-    "@deepseek-ai/dsh-skill": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-tools": "^0.3.0-rc.5",
-    "@deepseek-ai/dsh-llm": "^0.3.0-rc.5"
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/schemastery": "^3.21.0",
+    "@deepseek-ai/dsh-skill": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "^0.4.0-rc.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.2.1",
-    "@deepseek-ai/dsh-skill": "0.3.0-rc.5",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.5",
-    "@deepseek-ai/schemastery": "3.20.1",
-    "@deepseek-ai/dsh-llm": "0.3.0-rc.5"
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/dsh-skill": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "3.21.0",
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.1"
   }
 }

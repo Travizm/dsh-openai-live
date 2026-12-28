@@ -2,7 +2,7 @@
  * The host contract — what version of DeepSeek Harness this plugin says it runs on, and the check the
  * harness itself will make.
  *
- * `@deepseek-ai/dsh` 0.3 reads a plugin manifest's `engines.dsh` (or, absent that, its
+ * `@deepseek-ai/dsh` 0.4 reads a plugin manifest's `engines.dsh` (or, absent that, its
  * `@deepseek-ai/dsh*` peers) and refuses an install or a profile boot that does not match —
  * `packages/boot/app-boot/src/plugin-compatibility.ts` in `deepseek-ai/deepseek-harness`, with
  * `includePrerelease: true`. Before this existed, `dsh-openai-live` declared neither, so it passed
@@ -48,12 +48,14 @@ describe('the DSH host contract', () => {
     expect(semver.satisfies(testedRuntime, range, { includePrerelease: true })).toBe(true)
   })
 
-  it('does not admit a major the plugin has never run on', () => {
+  it('does not admit a line the plugin has never run on', () => {
     const range = manifests[0]!.json.engines?.dsh as string
-    // 0.4.0-alpha.2 is what the harness publishes under its `alpha` tag. Moving the range has to be a
-    // deliberate edit to the contract together with a tested dependency bump — never a side effect.
-    expect(semver.satisfies('0.4.0-alpha.2', range, { includePrerelease: true })).toBe(false)
-    expect(semver.satisfies('0.4.0', range, { includePrerelease: true })).toBe(false)
+    // 0.5.0-alpha.1 is the next line the harness will publish; 0.3.0-rc.5 is the line this release
+    // leaves behind. Moving the range has to be a deliberate edit to the contract together with a
+    // tested dependency bump — never a side effect.
+    expect(semver.satisfies('0.5.0-alpha.1', range, { includePrerelease: true })).toBe(false)
+    expect(semver.satisfies('0.5.0', range, { includePrerelease: true })).toBe(false)
+    expect(semver.satisfies('0.3.0-rc.5', range, { includePrerelease: true })).toBe(false)
   })
 
   it('every @deepseek-ai/dsh* peer dependency admits the tested runtime', () => {

@@ -16,6 +16,13 @@ Requires Node `^22.19.0 || >=24.0.0` and pnpm 11.
 `pnpm canary` runs the live drift check. It needs `OPENAI_LIVE_API_KEY` and **self-skips without one**,
 so you never need a credential to contribute.
 
+`pnpm host-compat [<version> …]` runs the whole gate in a throwaway copy against another DeepSeek
+Harness release — every `@deepseek-ai/dsh*` package at that version, and the host libraries (cordis,
+schemastery, the cordis plugins) at what `@deepseek-ai/dsh@<version>` declares, which is what a
+consumer install resolves. The declared host is **0.4.0-rc.1** (`engines.dsh` on every manifest,
+held by `tests/host-contract.spec.ts`); `.github/workflows/host-compat.yml` runs the matrix on pull
+requests and daily against the `next` dist-tag, opening an issue if it fails.
+
 ## The gate is the contract
 
 **Per-file 100% statements, branches, functions and lines** on `packages/*/src`. Enforced with
